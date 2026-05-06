@@ -29,6 +29,7 @@ from lifecycle_msgs.msg import Transition
 
 
 def generate_launch_description():
+    high_priority_prefix = ['chrt -f 90 ']
     socket_can_receiver_node = LifecycleNode(
         package='ros2_socketcan',
         executable='socket_can_receiver_node_exe',
@@ -43,7 +44,9 @@ def generate_launch_description():
             'use_bus_time': LaunchConfiguration('use_bus_time'),
         }],
         remappings=[('from_can_bus', LaunchConfiguration('from_can_bus_topic'))],
-        output='screen')
+        output='screen',
+        prefix=high_priority_prefix,
+    )
 
     socket_can_receiver_configure_event_handler = RegisterEventHandler(
         event_handler=OnProcessStart(
