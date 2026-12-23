@@ -59,6 +59,10 @@ if(BUILD_TESTING)
   target_link_libraries(${PROJECT_NAME}_test ${PROJECT_NAME})
 endif()
 
+install(FILES LICENSE
+  DESTINATION share/${PROJECT_NAME}
+)
+
 ament_auto_package(INSTALL_TO_SHARE
   launch
 )
